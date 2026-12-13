@@ -1,4 +1,4 @@
-*Since 0.0.15. In the develop channel for now, and still growing: graphs are built and kept up to date, and opening them comes next.*
+*Since 0.0.15. In the develop channel for now.*
 
 A code graph describes what is inside a repository: its files, types and functions, and how they call and reference each other. Arbor builds one for each repository of a workspace with [graphify](https://github.com/Graphify-Labs/graphify), a separate tool.
 
@@ -22,6 +22,21 @@ pipx install graphifyy
 - **Clear and rebuild** deletes every graph of the workspace and builds them all again, after asking.
 
 One repository that fails does not stop the others; the failures are listed with their reason when the build ends. A repository with no commit yet is shown as "without a commit" and is left alone.
+
+## From the list
+
+Repositories with a graph have a small dot beside their name in the workspace list, in a warning colour when the graph is stale. The context menu of a repository has **Build code graph** (or **Rebuild code graph** when it is stale), and the menu of a group has **Build code graphs** for the repositories of that group.
+
+## Looking at a graph
+
+**View code graph**, in the context menu of a repository that has a graph, opens it in a window of its own: the files, types and functions of the repository as nodes, grouped by colour, with a search box and the details of the node you click.
+
+- The page is made the first time a graph is opened, and again after the graph is rebuilt. That takes some seconds; a message says it is on its way. After that it opens at once.
+- A stale graph still opens, with a note that it is older than the commit checked out.
+- The window needs a connection to the internet the first time, to load the library that draws the graph (vis-network, from unpkg.com). Nothing about your code is sent: the graph is inside the page.
+- Very large graphs, with thousands of nodes, have no page: graphify does not make one.
+
+The window is isolated from the rest of Arbor. It has no access to the app, and it may load only its own page and that one library; any other request is refused.
 
 ## States
 
@@ -47,5 +62,6 @@ Building the graph of code happens on your computer and needs no AI service. gra
 ## Limits
 
 - A build takes time: about a second for a small repository and longer for large ones. A workspace of hundreds of repositories takes minutes.
-- The graphs are not opened from Arbor yet.
+- The groups in a graph are numbered, not named: naming them needs a language model, which Arbor does not use.
+- There is no view of the whole workspace as one graph, and nothing yet that answers "what does this change affect".
 - Not tested on Windows.
