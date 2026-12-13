@@ -1,4 +1,4 @@
-*Since 0.0.15. In the develop channel for now.*
+*Since 0.0.15.*
 
 A code graph describes what is inside a repository: its files, types and functions, and how they call and reference each other. Arbor builds one for each repository of a workspace with [graphify](https://github.com/Graphify-Labs/graphify), a separate tool.
 
@@ -16,6 +16,8 @@ pipx install graphifyy
 
 ## Building the graphs
 
+![The graphs of a workspace after a build: eight current of eight](images/graphs.png)
+
 **Graphs**, in the toolbar of a workspace, shows the state of the workspace, such as "17 current, 1 stale, 3 missing of 21", and the buttons:
 
 - **Build N graphs** builds the graphs that are missing or stale, a few repositories at a time. It can be stopped, and closing the dialog does not stop it.
@@ -25,9 +27,13 @@ One repository that fails does not stop the others; the failures are listed with
 
 ## From the list
 
+![A workspace where every repository has a dot beside its name, for its code graph](images/workspace-marks.png)
+
 Repositories with a graph have a small dot beside their name in the workspace list, in a warning colour when the graph is stale. The context menu of a repository has **Build code graph** (or **Rebuild code graph** when it is stale), and the menu of a group has **Build code graphs** for the repositories of that group.
 
 ## Looking at a graph
+
+![The code graph of a repository in its own window: types, methods and files as nodes, grouped by colour](images/graph-window.png)
 
 **View code graph**, in the context menu of a repository that has a graph, opens it in a window of its own: the files, types and functions of the repository as nodes, grouped by colour, with a search box and the details of the node you click.
 
@@ -37,6 +43,21 @@ Repositories with a graph have a small dot beside their name in the workspace li
 - Very large graphs, with thousands of nodes, have no page: graphify does not make one.
 
 The window is isolated from the rest of Arbor. It has no access to the app, and it may load only its own page and that one library; any other request is refused.
+
+## What a change affects
+
+**What a change affects...**, in the context menu of a repository that has a graph, answers two questions at once.
+
+![What depends on the type Invoice inside its repository, by file and line, and the two repositories that use the package](images/impact.png)
+
+- **In this repository:** give the name of a type, a function or a file. The graph lists what depends on it directly, grouped by file, with the line and the kind of dependency (calls, references, imports and so on). A name the graph does not know, or one that several things share, gets a note saying so: try the exact or a more specific name.
+- **Other repositories:** the repositories of the workspace that use a package this one publishes, from [[Dependencies]]. The code graph does not look across repositories, so this part is by package, not by type.
+
+**Select with these** selects the repository and those others in the workspace, ready for a [[Batch actions|batch action]].
+
+## Building when importing
+
+**Build graphs when importing**, in [[Settings]] under **Code graphs**, builds the graph of each repository as it is imported into a workspace, in the background. It is off by default, because importing hundreds of repositories at once starts a long build.
 
 ## States
 
@@ -63,5 +84,5 @@ Building the graph of code happens on your computer and needs no AI service. gra
 
 - A build takes time: about a second for a small repository and longer for large ones. A workspace of hundreds of repositories takes minutes.
 - The groups in a graph are numbered, not named: naming them needs a language model, which Arbor does not use.
-- There is no view of the whole workspace as one graph, and nothing yet that answers "what does this change affect".
+- There is no view of the whole workspace as one graph.
 - Not tested on Windows.

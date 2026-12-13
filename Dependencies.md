@@ -1,4 +1,4 @@
-*Since 0.0.15. In the develop channel for now.*
+*Since 0.0.15.*
 
 A workspace usually holds repositories that are tied together by the packages they publish and use. **Dependencies**, in the toolbar of a workspace, shows those ties.
 
@@ -17,11 +17,15 @@ Nothing is written anywhere, and no other tool is needed. A workspace of several
 
 ## The map
 
+![The dependency map of a workspace: the linked repositories, the most used first](images/dependencies.png)
+
 The dialog opens with a summary, such as "48 of 60 repositories are linked, by 95 dependencies", and the linked repositories with the most used first. Those are the ones a change reaches furthest from.
 
 The filter finds a repository by its name or by a package: type a package name to see who publishes it and who uses it.
 
 ## One repository
+
+![One repository with what it depends on and what uses it, and the package behind each link](images/dependencies-repository.png)
 
 Click a repository to see two lists:
 

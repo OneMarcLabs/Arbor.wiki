@@ -1,5 +1,7 @@
 Each repository has a terminal panel, opened with **Terminal** in the toolbar of the [[Repository view]]. Shells start in the folder of the repository.
 
+![The terminal panel of a repository, with two shells in tabs](images/terminal.png)
+
 ## Tabs
 
 Since 0.0.14 the panel has a header:

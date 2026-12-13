@@ -1,3 +1,5 @@
+![The settings, grouped in sections that open and close, each with its own Save](images/settings.png)
+
 Settings open from the button at the top right. Since 0.0.14 they are grouped in sections that open and close. **Each section saves on its own**, with its own **Save** button, and shows its own errors: a problem in one section does not keep another from being saved. The sections you close stay closed the next time.
 
 ## Workspaces
@@ -23,7 +25,7 @@ Since 0.0.14. See [[Terminal]].
 
 ## Code graphs
 
-Since 0.0.15 (develop channel for now). See [[Code graphs]].
+Since 0.0.15. See [[Code graphs]].
 
 The top of the section says whether graphify is installed and which version, or how to install it. Saving the section looks again.
 
@@ -31,6 +33,7 @@ The top of the section says whether graphify is installed and which version, or 
 |---|---|
 | graphify command | Empty uses the graphify found on the PATH. Otherwise, the full path of the program |
 | Graphs built in parallel | How many repositories graphify works on at the same time. Default 4, maximum 8 |
+| Build graphs when importing | Repositories imported into a workspace get their code graph right away, in the background. Off by default |
 | Keep graphify on this computer | Starts graphify without the credentials of cloud AI services, so it has no account to send code to. On by default |
 
 ## Updates
