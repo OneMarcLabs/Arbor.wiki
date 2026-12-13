@@ -17,6 +17,44 @@ Set `ARBOR_DATA_DIR` to use another folder.
 
 The JSON files are replaced atomically on every change, so they are safe to back up or copy at any time. Removing a repository from a workspace, or a workspace itself, never deletes anything from the repositories on disk.
 
+### workspaces.json
+
+A list of workspaces:
+
+```json
+[
+  {
+    "id": "6f1c0d2a9b8e4f7a8c3d2e1f0a9b8c7d",
+    "name": "Platform - Code",
+    "groups": [
+      {
+        "id": "0a9b8c7d6f1c0d2a9b8e4f7a8c3d2e1f",
+        "name": "Services - Billing",
+        "repositories": ["/work/platform/Services/Billing/Domain/Billing Domain"]
+      }
+    ],
+    "rulesFile": "/work/arbor-config/platform.arbor-rules.jsonc"
+  }
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique id of the workspace or group. Arbor creates it; any unique text works when editing by hand |
+| `name` | Name shown in Arbor |
+| `groups[].repositories` | Absolute paths of the repositories, in the format of the operating system |
+| `rulesFile` | Rules file the workspace was built from, or `null` for a workspace managed by hand. See [[Workspace rules]] |
+
+The file is strict JSON, with no comments. Repository paths are absolute, so it only works on machines where the repositories are at the same paths: to share a layout between people or machines, share a rules file instead and let each person apply it. To edit the file by hand, close Arbor first: a change made in Arbor while the file is open in an editor replaces the edits.
+
+### Environment variables
+
+| Variable | Effect |
+|---|---|
+| `ARBOR_DATA_DIR` | Another folder for the data |
+| `ARBOR_DISABLE_UPDATES=1` | Arbor does not look for updates |
+| `ARBOR_NO_DESKTOP_ENTRY=1` | The AppImage does not add itself to the applications menu |
+
 ## Credentials
 
 Access tokens are handed to Git Credential Manager, which keeps them in the credential store of the system. Arbor never writes them to its own files. Commands that run in the background never prompt, so a remote needs a stored credential or an SSH agent.

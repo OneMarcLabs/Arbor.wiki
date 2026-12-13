@@ -1,6 +1,6 @@
 Arbor is a graphical Git client for platforms made of many repositories. It gives you the overview of a whole platform (which repositories are behind, which have work not pushed, what branch each one is on), runs Git actions on many repositories at once without surprises, and has a full client for one repository a click away.
 
-This wiki describes what Arbor does and how to use it. For building from source, the architecture and how to contribute, see the [README](https://github.com/OneMarcLabs/arbor#readme) and [CONTRIBUTING](https://github.com/OneMarcLabs/arbor/blob/main/CONTRIBUTING.md).
+This wiki describes what Arbor does, how to use it and how to build it. How to contribute is in [CONTRIBUTING](https://github.com/OneMarcLabs/arbor/blob/main/CONTRIBUTING.md).
 
 ## Start here
 
@@ -20,6 +20,11 @@ This wiki describes what Arbor does and how to use it. For building from source,
 
 - [[Settings]]: every setting, section by section.
 - [[Troubleshooting]]: where the data is, and what to check when something does not work.
+
+## Development
+
+- [[Building from source]]: requirements, build, run, tests and packages.
+- [[Architecture and releases]]: how the code is organised, and how builds and releases are made.
 
 ## Status
 

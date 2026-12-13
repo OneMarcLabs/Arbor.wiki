@@ -18,3 +18,8 @@
 
 - [[Settings]]
 - [[Troubleshooting]]
+
+**Development**
+
+- [[Building from source]]
+- [[Architecture and releases]]
