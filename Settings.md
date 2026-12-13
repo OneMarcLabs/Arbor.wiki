@@ -34,6 +34,7 @@ The top of the section says whether graphify is installed and which version, or 
 | graphify command | Empty uses the graphify found on the PATH. Otherwise, the full path of the program |
 | Graphs built in parallel | How many repositories graphify works on at the same time. Default 4, maximum 8 |
 | Build graphs when importing | Repositories imported into a workspace get their code graph right away, in the background. Off by default |
+| Rebuild graphs after Git actions | Builds a graph again, in the background, when an action in Arbor moves its repository to another commit. Only graphs that already exist. Off by default. Since 0.0.16, in the develop channel for now |
 | Keep graphify on this computer | Starts graphify without the credentials of cloud AI services, so it has no account to send code to. On by default |
 
 ## Updates

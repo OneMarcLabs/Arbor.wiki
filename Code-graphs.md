@@ -59,6 +59,16 @@ The window is isolated from the rest of Arbor. It has no access to the app, and 
 
 **Build graphs when importing**, in [[Settings]] under **Code graphs**, builds the graph of each repository as it is imported into a workspace, in the background. It is off by default, because importing hundreds of repositories at once starts a long build.
 
+## Rebuilding after Git actions
+
+*Since 0.0.16. In the develop channel for now.*
+
+**Rebuild graphs after Git actions**, in [[Settings]] under **Code graphs**, builds a graph again when an action in Arbor moves its repository to another commit: a commit, a pull, a checkout or a merge in the repository view, or a batch action in a workspace. It works in the background and says nothing when it goes well; the dot in the list goes back to its normal colour. It is off by default.
+
+- Only graphs that already exist are built again. A repository that never had a graph does not get one this way.
+- A repository that is in several workspaces has its graph built again in each of them.
+- Changes made outside Arbor, in the integrated terminal or in another program, are not noticed at once: the graph is marked stale, and it is built again with the next action in Arbor on that repository, or when you ask.
+
 ## States
 
 | State | Meaning |
@@ -68,7 +78,7 @@ The window is isolated from the rest of Arbor. It has no access to the app, and 
 | Missing | The repository has no graph yet |
 | Without a commit | There is nothing to build a graph from |
 
-Nothing is rebuilt on its own. After a pull or a checkout the graph is marked stale, and it is built again when you ask.
+Unless **Rebuild graphs after Git actions** is on, nothing is rebuilt on its own: after a pull or a checkout the graph is marked stale, and it is built again when you ask.
 
 ## Where the graphs are
 
